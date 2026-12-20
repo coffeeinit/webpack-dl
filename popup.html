@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Webpack Source Downloader</title>
+  <style>
+    body { font-family: system-ui, sans-serif; width: 340px; margin: 14px; color: #17202a; }
+    h1 { font-size: 16px; margin: 0 0 8px; }
+    p { font-size: 12px; line-height: 1.45; color: #4b5563; }
+    label { display: block; font-size: 13px; margin: 8px 0; }
+    button { width: 100%; padding: 10px; border: 0; border-radius: 8px; background: #fc8019; color: #fff; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: wait; }
+    pre { white-space: pre-wrap; word-break: break-word; background: #f3f4f6; border-radius: 8px; padding: 10px; font-size: 11px; min-height: 72px; max-height: 220px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>Webpack Source Downloader</h1>
+  <p>Reads JavaScript source maps loaded by the current tab and saves exposed source files in one ZIP file.</p>
+  <label><input id="nodeModules" type="checkbox" checked> Include node_modules</label>
+  <label><input id="maps" type="checkbox" checked> Include .map files</label>
+  <button id="run">Scan tab and download ZIP</button>
+  <pre id="status">Ready.</pre>
+  <script src="lib.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
